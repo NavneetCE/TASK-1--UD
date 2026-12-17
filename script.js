@@ -1,4 +1,4 @@
-const apiUrl = "API JSON URL ";
+const apiUrl = "https://jsonplaceholder.typicode.com/users";
 const elements = {
 container: document.getElementById("user-container"),
 search: document.getElementById("search-input"),
