@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Browse and manage user information in one place.">
+<title>User Directory</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body>
+<div class="app-container">
+<aside class="sidebar">
+<div class="logo">
+<div class="logo-icon" aria-hidden="true">UD</div>
+<div>
+    <h2>User Directory</h2>
+    <p>USER MANAGEMENT</p>
+</div>
+</div>
+
+<div class="nav-section">
+<p class="nav-heading">WORKSPACE</p>
+<nav aria-label="Main navigation">
+    <a href="#" class="nav-link active" aria-current="page">All Users</a>
+    <a href="#" class="nav-link">Teams</a>
+    <a href="#" class="nav-link">Settings</a>
+</nav>
+</div>
+
+<footer class="sidebar-footer">
+<p>USER DIRECTORY</p>
+<span>Manage your users in one place.</span>
+</footer>
+</aside>
+
+<main class="main-content">
+<header class="page-header">
+<div>
+    <p class="breadcrumb">Workspace / User Directory</p>
+    <h1>User Directory</h1>
+    <p class="page-description">Browse and manage users in one place.</p>
+</div>
+
+<div class="api-status" id="api-status" role="status" aria-live="polite">
+    <span class="status-dot" aria-hidden="true"></span>
+    Connecting...
+</div>
+</header>
+
+<section class="stats-grid" aria-label="User statistics">
+<article class="stat-card">
+    <p>Total Users</p>
+    <h2 id="total-users">0</h2>
+    <span>Users fetched from API</span>
+</article>
+
+<article class="stat-card">
+    <p>Active Cities</p>
+    <h2 id="total-cities">0</h2>
+    <span>Unique locations</span>
+</article>
+
+<article class="stat-card">
+    <p>Companies</p>
+    <h2 id="total-companies">0</h2>
+    <span>Unique companies</span>
+</article>
+</section>
+
+<section class="users-section" aria-labelledby="users-heading">
+<header class="section-heading">
+    <h2 id="users-heading">All Users</h2>
+    <p id="results-info" aria-live="polite">Loading users...</p>
+</header>
+
+<div class="toolbar">
+    <div class="search-box">
+        <input
+            type="search"
+            id="search-input"
+            placeholder="Search by name or email"
+            aria-label="Search users by name or email"
+        >
+        <span aria-hidden="true">⌕</span>
+    </div>
+
+    <div class="filter-box">
+        <label for="company-filter">FILTER BY</label>
+        <select id="company-filter">
+            <option value="all">All Companies</option>
+        </select>
+    </div>
+</div>
+
+<p id="loading" class="loading-message" role="status" aria-live="polite">
+    Loading users...
+</p>
+
+<p id="error-message" class="error-message" role="alert" hidden>
+    Unable to load users. Please try again.
+</p>
+
+<div id="user-container" class="user-container"></div>
+
+<p id="no-results" class="no-results" hidden>
+    No users found matching your search.
+</p>
+</section>
+</main>
+</div>
+</body>
+</html>
